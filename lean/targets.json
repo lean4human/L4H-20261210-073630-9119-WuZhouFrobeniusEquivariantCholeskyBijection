@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073630-9119-WuZhouFrobeniusEquivariantCholeskyBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $e,n$, construct an $n\\times n$ matrix of finite arithmetic expressions in the entries of an input matrix. Over every field $F$ of order $2^e$, evaluating the same expressions gives a bijection $\\Phi\\colon B_n(F)\\to C_n(F)$ such that for every $X\\in B_n(F)$,\n\n$$\\operatorname{rank}\\Phi(X)=\\operatorname{rank}X,\\qquad \\Phi(X^{[2]})=\\Phi(X)^{[2]}.$$\n\nThe expressions may use input entries, $0$, $1$, addition, multiplication, inversion with $0^{-1}=0$, and branching on whether an expression is zero. Fixed coordinate indices are allowed. These operations take the place of the RREF–lexicographic choice of field vectors.",
+          "title": "Wu–Zhou’s Frobenius-equivariant rank-preserving Cholesky bijection",
+          "value": "The construction makes the rank correspondence between the two zero fibers compatible with the finite-field Frobenius, using only arithmetic and zero tests."
+        },
+        "zh": {
+          "statement": "对每组 $e,n$，构造一个由有限算术表达式组成的 $n\\times n$ 矩阵，表达式的变量是输入矩阵的各项。对每个含 $2^e$ 个元素的域 $F$，求值同一组表达式得到双射 $\\Phi\\colon B_n(F)\\to C_n(F)$，使得对每个 $X\\in B_n(F)$，\n\n$$\\operatorname{rank}\\Phi(X)=\\operatorname{rank}X,\\qquad \\Phi(X^{[2]})=\\Phi(X)^{[2]}.$$\n\n表达式可使用输入项、$0$、$1$、加法、乘法、求逆（约定 $0^{-1}=0$），以及按表达式是否为零进行分支。允许使用固定的坐标索引。用这些运算取代按行最简阶梯形（RREF）和字典序选取域上向量的步骤。",
+          "title": "Wu–Zhou 的 Frobenius 等变保秩 Cholesky 双射",
+          "value": "这一构造只用域运算和零检验，使两个零纤维之间的保秩对应与有限域的 Frobenius 自同构相容。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongfeng Wu",
+          "Kai Zhou"
+        ],
+        "locator": "arXiv:2609.00533v1, §8(iv), printed and PDF p. 43. The item asks to “find a version of the rank-preserving bijection that is Frobenius equivariant”. The rank strata are defined in §6.1, p. 27. Remark 6.4, p. 32, describes the ordered construction that item (iv) asks to replace.",
+        "path": "README.md",
+        "prior_credit": "Wu and Zhou give a rank-preserving bijection over the binary field in Theorem 5.3 and describe its extension to fields of order a power of two using a fixed binary basis and lexicographic order in Remark 6.4. They ask for a Frobenius-equivariant replacement for that choice in §8(iv).",
+        "revision": "0b7f30ceb0a4884d21126b1ab100f14371265b40",
+        "sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c"
+      },
+      "state": "preparing",
+      "target_digest": "c69f7b4e6126a5ff1ed8f45be94b36160714861145696fec195a6512bbc6263f"
+    }
+  }
 }
