@@ -24,6 +24,30 @@
           "value": "这一构造只用域运算和零检验，使两个零纤维之间的保秩对应与有限域的 Frobenius 自同构相容。"
         }
       },
+      "review": {
+        "boundary_cases": "The manuscript includes n equal to zero, as in Theorem 5.3 and §6.1, and e equal to one covers the binary field. Field inverse is total with inverse zero equal to zero.",
+        "correspondence": {
+          "conclusion": "The expression evaluation defines a bijection from the square-zero fiber onto the zero Gram fiber, preserves every input rank and commutes with entrywise squaring on every source element.",
+          "correspondence": "The frozen README is matched by the natural size and exponent binders, the field-independent recipe witness, the two literal set builders and the three conjuncts in wishpool_target_prop.",
+          "definitions": "Definition 2.1 and §6.1 fix the upper triangular matrix spaces and the square-zero and zero Gram equations. The frozen recipe type lists the permitted field operations and zero-test branching.",
+          "hypotheses": "A positive exponent and a nonnegative size are arbitrary. The witness expression matrix precedes the field binder, and the field hypotheses express finite cardinality two to the given exponent.",
+          "reviewer": "site-review-k1rvGixg35-t82W9iICJJ_gTOIp2HD05Hd7t19aEcwU",
+          "scope": "Theorem 5.3 and Remark 6.4 are credited to Wu and Zhou as antecedents. The fixed TrureTuring result provides the arithmetic realization of item (iv). The coordinate-independent question in Remark 5.4 and the other questions in §8 have separate scopes.",
+          "source_statement": "arXiv:2609.00533v1, p. 43, §8(iv) asks for a Frobenius-equivariant rank-preserving bijection in characteristic two that avoids the RREF–lexicographic choice."
+        },
+        "dependencies": "The target defines its arithmetic syntax and its fibers using the fixed Mathlib field, matrix and Frobenius interfaces. TrureTuring is cited as a later solution and used in the separate proof file.",
+        "domains": "Both fibers lie in the upper triangular part of the square matrix space over a finite field of characteristic two. The rank strata in §6.1 are incorporated by the pointwise rank condition on the full fibers.",
+        "evidence": {
+          "audit_sha256": "b53c2bc4dad866d5fbe7ace2f8565142727f25fc34674d80eb966cb09cab5185",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b89b1eb718c7352abf5ebef276a117b0d10809e875148c32e62ad31b48886d1"
+        },
+        "nonvacuity": "Finite fields of every specified cardinality exist, both fibers at every size contain their zero matrix, and the size-zero case has one matrix in each fiber.",
+        "preparer": "site-publication-0b7f30ceb0a4884d21126b1ab100f14371265b40",
+        "reviewer": "site-review-k1rvGixg35-t82W9iICJJ_gTOIp2HD05Hd7t19aEcwU",
+        "source_sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c",
+        "target_digest": "c69f7b4e6126a5ff1ed8f45be94b36160714861145696fec195a6512bbc6263f"
+      },
       "source": {
         "authors": [
           "Hongfeng Wu",
@@ -35,7 +59,7 @@
         "revision": "0b7f30ceb0a4884d21126b1ab100f14371265b40",
         "sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c69f7b4e6126a5ff1ed8f45be94b36160714861145696fec195a6512bbc6263f"
     }
   }
