@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent one covers the binary field, and dimension zero is included with both index types empty.",
+      "clause": "degree-and-size",
+      "conclusion": "Every allowed pair of exponent and size is assigned an expression matrix that must discharge the three subsequent obligations.",
+      "definitions": "Fin n indexes both matrix dimensions, and the nonnegative integers for the size are represented by natural numbers.",
+      "dependencies": "Natural numbers, the Fin index type, and square matrices provide the domain used by the frozen expression type.",
+      "hypotheses": "The bound on e selects genuine finite field sizes 2 to a positive power, and n has the sole bound of natural-number membership.",
+      "nonvacuity": "A finite field exists for every positive exponent, and at every dimension its zero matrix belongs to both fibers.",
+      "quantifiers": "The proposition starts with each natural exponent e satisfying one at most e and each natural matrix size n.",
+      "scope_and_credit": "The exponents and sizes follow §8(iv), with the empty-size convention from Theorem 5.3 and §6.1 of Wu and Zhou.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binary field is included by e equal to one, and an empty expression matrix suffices for dimension zero.",
+      "clause": "uniform-field-evaluation",
+      "conclusion": "Evaluating this same expression matrix in each field of that cardinality supplies the map whose bijection, rank and Frobenius properties follow.",
+      "definitions": "The expression matrix has Fin n rows and columns and its entry type is defined independently of the field of evaluation.",
+      "dependencies": "Fintype.card specifies field size, the Field structure supplies arithmetic, and DecidableEq supplies the branch test.",
+      "hypotheses": "Field, finiteness and decidable equality support evaluation and the cardinality test, and characteristic two follows from the given cardinality.",
+      "nonvacuity": "Each cardinality constraint admits a finite field, so the uniform witness must give an actual map for every admissible e and n.",
+      "quantifiers": "For each allowed e and n an expression matrix is chosen before the universal quantifier over fields F.",
+      "scope_and_credit": "The frozen manuscript adopts the uniform arithmetic formulation documented in the TrureTuring archive as a sufficient realization of §8(iv).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inverse at zero evaluates to zero, and with dimension zero no entry constructor can be supplied with coordinate indices.",
+      "clause": "arithmetic-and-zero-branching",
+      "conclusion": "A matrix of these expressions supplies a field-arithmetic construction with fixed coordinate access and zero tests, avoiding the ordered choice of field vectors.",
+      "definitions": "Zero, one, indexed entry, addition, multiplication, inverse and a three-argument zero conditional are exactly the expression constructors.",
+      "dependencies": "The inductive syntax ensures finiteness, recursive evaluation supplies the listed operations, and Matrix.map applies evaluation entry by entry.",
+      "hypotheses": "Evaluation uses the field convention for inverse at zero and decidable equality with zero to select a branch.",
+      "nonvacuity": "Constant expressions exist at every dimension, and the indexed-entry constructor reads actual input data at every positive dimension.",
+      "quantifiers": "Each output entry has a finite expression of the same syntax, which is evaluated on each input matrix in the field under consideration.",
+      "scope_and_credit": "Wu and Zhou ask to avoid the RREF–lexicographic selection in §8(iv), and the TrureTuring construction uses the arithmetic syntax frozen here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix belongs at size zero, and the zero matrix gives the rank-zero stratum at each size.",
+      "clause": "square-zero-source",
+      "conclusion": "The source of the bijection and the domain of both pointwise properties are the full square-zero upper triangular fiber.",
+      "definitions": "The source consists of upper triangular matrices whose square under matrix multiplication is the zero matrix.",
+      "dependencies": "Mathlib supplies the matrix multiplication, zero matrix and upper triangular predicate used in this set-builder definition.",
+      "hypotheses": "The triangular predicate and the matrix product equality are joint membership conditions on the same matrix X.",
+      "nonvacuity": "At every size the zero matrix satisfies both conditions, and the definition places no prior restriction on the positive ranks that occur.",
+      "quantifiers": "The set is defined for each field and size, and membership is applied to every matrix quantified on the source side of the proposition.",
+      "scope_and_credit": "This is the union of the rank strata B in Wu and Zhou §6.1, so the later rank equality recovers every stratum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix satisfies the target equation at size zero, and the zero matrix belongs at every dimension.",
+      "clause": "gram-zero-target",
+      "conclusion": "The image of the restricted map must consist exactly of the upper triangular zero Gram fiber.",
+      "definitions": "Membership requires upper triangularity and the product of the ordinary transpose of U with U to equal the zero matrix.",
+      "dependencies": "Mathlib supplies transpose and matrix multiplication, used in the specific order U.transpose multiplied by U.",
+      "hypotheses": "The target equation uses the ordinary bilinear Gram product and the same upper triangular coordinate convention as the source.",
+      "nonvacuity": "Every such fiber contains its zero matrix, and any allowed positive-rank matrices are part of the codomain as well.",
+      "quantifiers": "The target is defined for each field and size and serves as the full codomain set for the restricted bijection.",
+      "scope_and_credit": "This is the union of the rank strata C of Wu and Zhou §6.1 for the triangular Cholesky map of Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero each fiber consists of the empty matrix, so the bijection obligation is the singleton case.",
+      "clause": "full-fiber-bijection",
+      "conclusion": "The direction is from the upper triangular square-zero fiber to the upper triangular zero Gram fiber, with every target matrix reached exactly once.",
+      "definitions": "Set.BijOn encodes that the map takes the source into the target, is injective on the source and is surjective onto the target.",
+      "dependencies": "Matrix.map evaluates the chosen expression matrix and Set.BijOn supplies the restricted bijection predicate.",
+      "hypotheses": "The map is applied with the same expression witness throughout, and its bijection conditions are restricted to the specified fibers.",
+      "nonvacuity": "Both fibers contain zero matrices, and surjectivity and injectivity constrain the map on every other member of the fibers.",
+      "quantifiers": "For every field satisfying the cardinality condition the evaluated function is a bijection on the full indicated source and target sets.",
+      "scope_and_credit": "The direction follows Theorem 5.3 and §6.1, and the new construction requested in §8(iv) preserves this correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero and in the rank-zero stratum the equality compares ranks of zero matrices.",
+      "clause": "rank-preservation",
+      "conclusion": "The output matrix has the same rank as X, so the full bijection restricts to a bijection on each matching rank stratum.",
+      "definitions": "Both ranks are the ranks of matrices over the same field, and the left side takes the rank after expression evaluation.",
+      "dependencies": "The Mathlib matrix rank definition is used for both the recipe output and the original matrix.",
+      "hypotheses": "The antecedent is precisely membership in the square-zero upper triangular fiber, with no fixed-rank hypothesis.",
+      "nonvacuity": "Rank zero is always realized, and the universal property also applies to matrices of every feasible positive rank.",
+      "quantifiers": "Rank equality is required for every matrix X in the full source fiber for each admissible field and size.",
+      "scope_and_credit": "Wu and Zhou specify retention of rank behavior in §8(iv), building on the stratumwise direction in Theorem 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Over the field of size two Frobenius is the identity, and the claim also covers the empty matrix.",
+      "clause": "frobenius-equivariance",
+      "conclusion": "Evaluation after squaring the input entries equals entrywise squaring of the output of evaluation.",
+      "definitions": "Applying Matrix.map with frobenius F 2 squares each entry, so the two sides apply the same operations in opposite orders.",
+      "dependencies": "Mathlib provides the characteristic-two Frobenius and Matrix.map applies it to entries of both the input and the output.",
+      "hypotheses": "The field has characteristic two, and entrywise Frobenius preserves the source fiber by preserving zero and matrix multiplication.",
+      "nonvacuity": "At higher exponents Frobenius acts nontrivially on field elements, and the universal equality covers every source matrix with such entries.",
+      "quantifiers": "The equivariance equality is asserted for every X in the source fiber over every field of the specified size.",
+      "scope_and_credit": "This is the Frobenius equivariance asked for in §8(iv), with the fixed standard coordinates retained in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-zero case is included by the unrestricted natural size binder and by the same definitions of the two fibers.",
+      "clause": "empty-dimension",
+      "conclusion": "The target retains the unique empty input and output with matrix rank zero and entrywise Frobenius equality.",
+      "definitions": "Fin zero is empty, so every square matrix on that index type is the unique empty matrix for its element type.",
+      "dependencies": "Mathlib matrices are indexed functions, so the empty Fin type gives the empty object in all three matrix spaces.",
+      "hypotheses": "The field cardinality and positivity of the exponent are still the stated hypotheses when the matrix size is zero.",
+      "nonvacuity": "At size zero the source, target and expression matrix spaces each have an element, witnessed by the unique empty matrix.",
+      "quantifiers": "The universal natural-number size quantifier includes zero, and the same field quantifier applies at that size.",
+      "scope_and_credit": "The empty-matrix case is explicit in the base case of Wu and Zhou Theorem 5.3 and the opening convention of §6.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b89b1eb718c7352abf5ebef276a117b0d10809e875148c32e62ad31b48886d1",
+  "repository": "lean4human/L4H-20261210-073630-9119-WuZhouFrobeniusEquivariantCholeskyBijection",
+  "reviewer_operation": "site-review-k1rvGixg35-t82W9iICJJ_gTOIp2HD05Hd7t19aEcwU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Wu and Zhou pose item (iv) as open on p. 43. The source fibers and size-zero convention are fixed by §6.1 and Theorem 5.3. The audit covers the admissible e and n, the field cardinality, uniformity before the field binder, the permitted arithmetic operations and coordinate indices, both triangular fibers, the bijection direction, pointwise rank equality and pointwise Frobenius equivariance. The arithmetic expression formulation is a sufficient explicit construction for avoiding the ordered choice in Remark 6.4. The prior paper results and the fixed TrureTuring affirmative solution have distinct attribution.",
+  "source_digest": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c",
+  "target_id": "proposition"
+}

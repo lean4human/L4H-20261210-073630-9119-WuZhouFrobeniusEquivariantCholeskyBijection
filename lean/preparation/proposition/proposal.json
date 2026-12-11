@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $e,n$ be integers with $e\\ge 1$ and $n\\ge 0$.",
+      "id": "degree-and-size",
+      "lean_fragment": "∀ e : ℕ, 1 ≤ e → ∀ n : ℕ,\n    ∃ p : Matrix (Fin n) (Fin n) (WuZhouCholeskyRecipe n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $e,n$, construct an $n\\times n$ matrix of finite arithmetic expressions in the entries of an input matrix. Over every field $F$ of order $2^e$, evaluating the same expressions gives a bijection",
+      "id": "uniform-field-evaluation",
+      "lean_fragment": "∃ p : Matrix (Fin n) (Fin n) (WuZhouCholeskyRecipe n),\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2],\n        Fintype.card F = 2 ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The expressions may use input entries, $0$, $1$, addition, multiplication, inversion with $0^{-1}=0$, and branching on whether an expression is zero. Fixed coordinate indices are allowed. These operations take the place of the RREF–lexicographic choice of field vectors.",
+      "id": "arithmetic-and-zero-branching",
+      "lean_fragment": "inductive WuZhouCholeskyRecipe (n : ℕ) : Type\n  | zero : WuZhouCholeskyRecipe n\n  | one : WuZhouCholeskyRecipe n\n  | entry : Fin n → Fin n → WuZhouCholeskyRecipe n\n  | add : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | mul : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | inv : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | iteZero :\n      WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n →\n        WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n\ndef WuZhouCholeskyRecipe.eval {n : ℕ} {F : Type} [Field F] [DecidableEq F]\n    (X : Matrix (Fin n) (Fin n) F) : WuZhouCholeskyRecipe n → F\n  | .zero => 0\n  | .one => 1\n  | .entry i j => X i j\n  | .add a b => a.eval X + b.eval X\n  | .mul a b => a.eval X * b.eval X\n  | .inv a => (a.eval X)⁻¹\n  | .iteZero a b c => if a.eval X = 0 then b.eval X else c.eval X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $T_n(F)$ be the set of upper triangular $n\\times n$ matrices, and put\n\n$$B_n(F)=\\{X\\in T_n(F)\\mid X^2=0\\}",
+      "id": "square-zero-source",
+      "lean_fragment": "def WuZhouSquareZeroFiber (F : Type) [Field F] (n : ℕ) :\n    Set (Matrix (Fin n) (Fin n) F) :=\n  {X | X.IsUpperTriangular ∧ X * X = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C_n(F)=\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=0\\}",
+      "id": "gram-zero-target",
+      "lean_fragment": "def WuZhouGramZeroFiber (F : Type) [Field F] (n : ℕ) :\n    Set (Matrix (Fin n) (Fin n) F) :=\n  {U | U.IsUpperTriangular ∧ U.transpose * U = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gives a bijection $\\Phi\\colon B_n(F)\\to C_n(F)$ such that for every $X\\in B_n(F)$,",
+      "id": "full-fiber-bijection",
+      "lean_fragment": "Set.BijOn (fun X => p.map (WuZhouCholeskyRecipe.eval X))\n              (WuZhouSquareZeroFiber F n) (WuZhouGramZeroFiber F n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{rank}\\Phi(X)=\\operatorname{rank}X",
+      "id": "rank-preservation",
+      "lean_fragment": "(∀ X : Matrix (Fin n) (Fin n) F,\n            X ∈ WuZhouSquareZeroFiber F n →\n              (p.map (WuZhouCholeskyRecipe.eval X)).rank = X.rank)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Phi(X^{[2]})=\\Phi(X)^{[2]}",
+      "id": "frobenius-equivariance",
+      "lean_fragment": "X ∈ WuZhouSquareZeroFiber F n →\n              p.map (WuZhouCholeskyRecipe.eval (X.map (frobenius F 2))) =\n                (p.map (WuZhouCholeskyRecipe.eval X)).map (frobenius F 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The size $n=0$ includes the empty matrix.",
+      "id": "empty-dimension",
+      "lean_fragment": "∀ n : ℕ,\n    ∃ p : Matrix (Fin n) (Fin n) (WuZhouCholeskyRecipe n),\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2],\n        Fintype.card F = 2 ^ e →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0b7f30ceb0a4884d21126b1ab100f14371265b40",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes a positive field-size exponent and a nonnegative matrix size, then asks for a single finite expression matrix whose evaluation gives the full bijection, rank preservation and entrywise Frobenius equivariance over every field of that size.",
+      "credit": "Hongfeng Wu and Kai Zhou pose this question in §8(iv) of Singular Cholesky Fibers over Finite Fields, arXiv:2609.00533v1, p. 43. Theorem 5.3 and Remark 6.4 give the antecedent constructions. The separate affirmative formal solution is TrureTuring’s FrobeniusCholeskyResult.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The question asks for an explicit rank-preserving correspondence between the triangular square-zero and zero Gram fibers that commutes with the finite-field Frobenius.",
+      "statement": "For each $e,n$, construct an $n\\times n$ matrix of finite arithmetic expressions in the entries of an input matrix. Over every field $F$ of order $2^e$, evaluating the same expressions gives a bijection $\\Phi\\colon B_n(F)\\to C_n(F)$ such that for every $X\\in B_n(F)$,\n\n$$\\operatorname{rank}\\Phi(X)=\\operatorname{rank}X,\\qquad \\Phi(X^{[2]})=\\Phi(X)^{[2]}.$$\n\nThe expressions may use input entries, $0$, $1$, addition, multiplication, inversion with $0^{-1}=0$, and branching on whether an expression is zero. Fixed coordinate indices are allowed. These operations take the place of the RREF–lexicographic choice of field vectors.",
+      "title": "Wu–Zhou’s Frobenius-equivariant rank-preserving Cholesky bijection"
+    },
+    "zh": {
+      "contribution": "固定正的域大小指数及非负的矩阵大小后，目标要求一份统一的有限算术表达式矩阵。对每个该大小的域求值，均得到两个完整纤维之间的双射，保秩且与逐项平方交换。",
+      "credit": "Hongfeng Wu 与 Kai Zhou 在论文 arXiv:2609.00533v1 第 43 页第 8 节第 (iv) 项提出此题。定理 5.3 和注记 6.4 给出先前的构造。肯定方向的形式化解答出自 TrureTuring 在提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 FrobeniusCholeskyResult.result。",
+      "motivation": "在上三角平方零纤维与零 Gram 纤维之间构造保秩双射，并让这项对应与有限域的 Frobenius 自同构相容。",
+      "statement": "对每组 $e,n$，构造一个由有限算术表达式组成的 $n\\times n$ 矩阵，表达式的变量是输入矩阵的各项。对每个含 $2^e$ 个元素的域 $F$，求值同一组表达式得到双射 $\\Phi\\colon B_n(F)\\to C_n(F)$，使得对每个 $X\\in B_n(F)$，\n\n$$\\operatorname{rank}\\Phi(X)=\\operatorname{rank}X,\\qquad \\Phi(X^{[2]})=\\Phi(X)^{[2]}.$$\n\n表达式可使用输入项、$0$、$1$、加法、乘法、求逆（约定 $0^{-1}=0$），以及按表达式是否为零进行分支。允许使用固定的坐标索引。用这些运算取代按行最简阶梯形（RREF）和字典序选取域上向量的步骤。",
+      "title": "Wu–Zhou 的 Frobenius 等变保秩 Cholesky 双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073630-9119-WuZhouFrobeniusEquivariantCholeskyBijection",
+  "review_scope": {
+    "boundary_cases": "The manuscript includes n equal to zero, as in Theorem 5.3 and §6.1, and e equal to one covers the binary field. Field inverse is total with inverse zero equal to zero.",
+    "correspondence": {
+      "conclusion": "The expression evaluation defines a bijection from the square-zero fiber onto the zero Gram fiber, preserves every input rank and commutes with entrywise squaring on every source element.",
+      "correspondence": "The frozen README is matched by the natural size and exponent binders, the field-independent recipe witness, the two literal set builders and the three conjuncts in wishpool_target_prop.",
+      "definitions": "Definition 2.1 and §6.1 fix the upper triangular matrix spaces and the square-zero and zero Gram equations. The frozen recipe type lists the permitted field operations and zero-test branching.",
+      "hypotheses": "A positive exponent and a nonnegative size are arbitrary. The witness expression matrix precedes the field binder, and the field hypotheses express finite cardinality two to the given exponent.",
+      "reviewer": "site-review-k1rvGixg35-t82W9iICJJ_gTOIp2HD05Hd7t19aEcwU",
+      "scope": "Theorem 5.3 and Remark 6.4 are credited to Wu and Zhou as antecedents. The fixed TrureTuring result provides the arithmetic realization of item (iv). The coordinate-independent question in Remark 5.4 and the other questions in §8 have separate scopes.",
+      "source_statement": "arXiv:2609.00533v1, p. 43, §8(iv) asks for a Frobenius-equivariant rank-preserving bijection in characteristic two that avoids the RREF–lexicographic choice."
+    },
+    "dependencies": "The target defines its arithmetic syntax and its fibers using the fixed Mathlib field, matrix and Frobenius interfaces. TrureTuring is cited as a later solution and used in the separate proof file.",
+    "domains": "Both fibers lie in the upper triangular part of the square matrix space over a finite field of characteristic two. The rank strata in §6.1 are incorporated by the pointwise rank condition on the full fibers.",
+    "nonvacuity": "Finite fields of every specified cardinality exist, both fibers at every size contain their zero matrix, and the size-zero case has one matrix in each fiber.",
+    "preparer": "site-publication-0b7f30ceb0a4884d21126b1ab100f14371265b40",
+    "reviewer": "site-review-k1rvGixg35-t82W9iICJJ_gTOIp2HD05Hd7t19aEcwU",
+    "source_sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c",
+    "target_digest": "c69f7b4e6126a5ff1ed8f45be94b36160714861145696fec195a6512bbc6263f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongfeng Wu",
+      "Kai Zhou"
+    ],
+    "locator": "arXiv:2609.00533v1, §8(iv), printed and PDF p. 43. The item asks to “find a version of the rank-preserving bijection that is Frobenius equivariant”. The rank strata are defined in §6.1, p. 27. Remark 6.4, p. 32, describes the ordered construction that item (iv) asks to replace.",
+    "path": "README.md",
+    "prior_credit": "Wu and Zhou give a rank-preserving bijection over the binary field in Theorem 5.3 and describe its extension to fields of order a power of two using a fixed binary basis and lexicographic order in Remark 6.4. They ask for a Frobenius-equivariant replacement for that choice in §8(iv).",
+    "revision": "0b7f30ceb0a4884d21126b1ab100f14371265b40",
+    "sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c"
+  },
+  "source_digest": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c",
+  "sources": {
+    "README.md": {
+      "sha256": "00867566c1b83bc4a8e7bfff9381d601d63262de4c5f2613100432fec51b949c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Lemmas\nimport Mathlib.LinearAlgebra.Matrix.Nonsingular\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\n/-- Finite arithmetic expressions in the entries of an input matrix. -/\ninductive WuZhouCholeskyRecipe (n : ℕ) : Type\n  | zero : WuZhouCholeskyRecipe n\n  | one : WuZhouCholeskyRecipe n\n  | entry : Fin n → Fin n → WuZhouCholeskyRecipe n\n  | add : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | mul : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | inv : WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n  | iteZero :\n      WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n →\n        WuZhouCholeskyRecipe n → WuZhouCholeskyRecipe n\n\ndef WuZhouCholeskyRecipe.eval {n : ℕ} {F : Type} [Field F] [DecidableEq F]\n    (X : Matrix (Fin n) (Fin n) F) : WuZhouCholeskyRecipe n → F\n  | .zero => 0\n  | .one => 1\n  | .entry i j => X i j\n  | .add a b => a.eval X + b.eval X\n  | .mul a b => a.eval X * b.eval X\n  | .inv a => (a.eval X)⁻¹\n  | .iteZero a b c => if a.eval X = 0 then b.eval X else c.eval X\n\ndef WuZhouSquareZeroFiber (F : Type) [Field F] (n : ℕ) :\n    Set (Matrix (Fin n) (Fin n) F) :=\n  {X | X.IsUpperTriangular ∧ X * X = 0}\n\ndef WuZhouGramZeroFiber (F : Type) [Field F] (n : ℕ) :\n    Set (Matrix (Fin n) (Fin n) F) :=\n  {U | U.IsUpperTriangular ∧ U.transpose * U = 0}\n\ndef wishpool_target_prop : Prop :=\n  ∀ e : ℕ, 1 ≤ e → ∀ n : ℕ,\n    ∃ p : Matrix (Fin n) (Fin n) (WuZhouCholeskyRecipe n),\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] [CharP F 2],\n        Fintype.card F = 2 ^ e →\n          Set.BijOn (fun X => p.map (WuZhouCholeskyRecipe.eval X))\n              (WuZhouSquareZeroFiber F n) (WuZhouGramZeroFiber F n) ∧\n          (∀ X : Matrix (Fin n) (Fin n) F,\n            X ∈ WuZhouSquareZeroFiber F n →\n              (p.map (WuZhouCholeskyRecipe.eval X)).rank = X.rank) ∧\n          (∀ X : Matrix (Fin n) (Fin n) F,\n            X ∈ WuZhouSquareZeroFiber F n →\n              p.map (WuZhouCholeskyRecipe.eval (X.map (frobenius F 2))) =\n                (p.map (WuZhouCholeskyRecipe.eval X)).map (frobenius F 2))\n",
+    "state": "preparing",
+    "target_digest": "c69f7b4e6126a5ff1ed8f45be94b36160714861145696fec195a6512bbc6263f"
+  },
+  "target_id": "proposition"
+}
